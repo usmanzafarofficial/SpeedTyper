@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpeedTyper - Free Typing Speed Test</title>
+    <meta name="description" content="Check your typing speed for free! Get your WPM and CPM score with SpeedTyper.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-mode">
+
+    <!-- Caps Lock Warning Toast -->
+    <div class="toast hidden" id="capslock-toast">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Caps Lock is ON!</span>
+    </div>
+
+    <header class="lc-header">
+        <div class="lc-logo">
+            <i class="fa-solid fa-keyboard"></i> SpeedTyper
+        </div>
+        <div class="lc-actions">
+            <button id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="lc-premium-badge" title="Upgrade to PRO" aria-label="PRO">
+                <i class="fa-solid fa-crown"></i> PRO
+            </button>
+        </div>
+    </header>
+
+    <main class="lc-main">
+
+        <!-- Hero -->
+        <div class="lc-hero">
+            <h1>Check your typing speed</h1>
+            <p>Find out how fast you type — free test, instant results.</p>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="controls-row">
+            <!-- Difficulty -->
+            <div class="pill-group" id="difficulty-selector" role="group" aria-label="Difficulty">
+                <span class="pill-label"><i class="fa-solid fa-gauge-high"></i> Difficulty</span>
+                <button class="diff-btn" id="diff-easy" data-difficulty="easy" title="Simple words, great for beginners">
+                    <i class="fa-solid fa-seedling"></i> Easy
+                </button>
+                <button class="diff-btn active" id="diff-medium" data-difficulty="medium" title="Mixed vocabulary, balanced challenge">
+                    <i class="fa-solid fa-bolt"></i> Medium
+                </button>
+                <button class="diff-btn" id="diff-hard" data-difficulty="hard" title="Technical & complex words">
+                    <i class="fa-solid fa-fire"></i> Hard
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="controls-divider"></div>
+
+            <!-- Timer -->
+            <div class="pill-group" id="timer-selector" role="group" aria-label="Duration">
+                <span class="pill-label"><i class="fa-regular fa-clock"></i> Time</span>
+                <button class="timer-btn" id="timer-15" data-duration="15" title="Quick 15s sprint">15s</button>
+                <button class="timer-btn" id="timer-30" data-duration="30" title="Short 30s test">30s</button>
+                <button class="timer-btn active" id="timer-60" data-duration="60" title="Standard 60s test">60s</button>
+                <button class="timer-btn" id="timer-120" data-duration="120" title="Extended 2 minute test">120s</button>
+            </div>
+        </div>
+
+        <!-- Test Container -->
+        <div class="lc-test-container" id="typing-test-container">
+
+            <!-- Stats Bar -->
+            <div class="lc-stats-bar">
+                <div class="lc-stat">
+                    <span class="stat-label">WPM</span>
+                    <strong id="current-wpm" class="wpm-counter">0</strong>
+                </div>
+
+                <!-- Timer Ring (center) -->
+                <div class="timer-ring-wrap" id="timer-ring-wrap">
+                    <svg class="timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+                        <circle class="timer-ring-bg" cx="22" cy="22" r="18"/>
+                        <circle class="timer-ring-fill" id="timer-ring-fill" cx="22" cy="22" r="18"/>
+                    </svg>
+                    <span class="timer-ring-text" id="time-display">60s</span>
+                </div>
+
+                <div class="lc-stat text-right">
+                    <span class="stat-label">Accuracy</span>
+                    <strong id="live-accuracy">—</strong>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrap" id="progress-bar-wrap">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+
+            <!-- Typing Area -->
+            <div class="lc-textarea-bounds" id="textarea-bounds" tabindex="0" role="textbox" aria-label="Typing area">
+                <div class="lc-text-display" id="text-display"></div>
+
+                <div class="lc-overlay" id="overlay-start">
+                    <div class="overlay-inner">
+                        <i class="fa-solid fa-keyboard overlay-icon"></i>
+                        <span>Click here or press any key to start</span>
+                        <small>Space to advance words · Backspace to correct</small>
+                    </div>
+                </div>
+
+                <input type="text" id="typing-input" class="lc-hidden-input"
+                    autocomplete="off" spellcheck="false" autocorrect="off"
+                    autocapitalize="off" aria-hidden="true">
+            </div>
+
+            <!-- Controls -->
+            <div class="lc-controls">
+                <button class="lc-btn-icon" id="restart-test-btn" title="Restart test (Tab + Enter)" aria-label="Restart test">
+                    <i class="fa-solid fa-rotate-right"></i> Restart
+                </button>
+                <span class="shortcut-hint"><kbd>Tab</kbd> + <kbd>Enter</kbd></span>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section hidden" id="results-section">
+            <div class="results-card" id="results-card-capture">
+
+                <div class="results-header">
+                    <h2>Your Result</h2>
+                    <span class="result-difficulty-tag" id="result-difficulty-tag"></span>
+                </div>
+
+                <div class="main-score">
+                    <div class="score-ring-wrap">
+                        <span class="score-number" id="final-wpm">0</span>
+                        <span class="score-label">WPM</span>
+                    </div>
+                </div>
+
+                <!-- Personal Best Badge -->
+                <div id="personal-best-badge" class="pb-badge hidden">
+                    <i class="fa-solid fa-trophy"></i> New Personal Best!
+                </div>
+
+                <!-- Speed Rating -->
+                <div class="speed-rating" id="speed-rating"></div>
+
+                <div class="detailed-stats">
+                    <div class="detail-item">
+                        <span class="lbl">Raw WPM</span>
+                        <span class="val" id="final-raw-wpm">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">Accuracy</span>
+                        <span class="val" id="final-accuracy">100%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">CPM</span>
+                        <span class="val" id="final-cpm">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">Correct Keys</span>
+                        <span class="val correct-text" id="keystrokes-correct">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">Wrong Keys</span>
+                        <span class="val error-text" id="keystrokes-wrong">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">Time</span>
+                        <span class="val" id="final-time">—</span>
+                    </div>
+                </div>
+
+                <!-- WPM Chart -->
+                <div class="chart-container">
+                    <canvas id="wpm-chart"></canvas>
+                </div>
+
+                <div class="action-buttons mt-4">
+                    <button class="lc-btn-primary" id="try-again-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Try Again
+                    </button>
+                    <button class="lc-btn-secondary" id="share-result-btn">
+                        <i class="fa-solid fa-share-nodes"></i> Share
+                    </button>
+                </div>
+                <p class="kb-hint"><kbd>Tab</kbd> + <kbd>Enter</kbd> to restart quickly</p>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="history-section mt-4 hidden" id="history-section">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-ranking-star"></i> Leaderboard</h3>
+                <button class="lc-btn-ghost" id="clear-history-btn" title="Clear all history">
+                    <i class="fa-solid fa-trash"></i> Clear
+                </button>
+            </div>
+            <ul class="score-list" id="score-history-list"></ul>
+        </div>
+
+    </main>
+
+    <!-- Premium Modal -->
+    <div class="modal hidden" id="premium-modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-crown" style="color:#F59E0B"></i> Upgrade to PRO</h2>
+                <button class="close-btn" id="close-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Unlock unlimited modes, advanced analytics, and remove ads!</p>
+                <button class="lc-btn-primary" id="start-trial-btn" style="width:100%; margin-top:1.5rem;">
+                    Start Free Trial
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

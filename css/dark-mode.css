@@ -1,0 +1,100 @@
+/* ─────────────────────────────────────────────
+   DARK MODE OVERRIDES
+───────────────────────────────────────────── */
+body.dark-mode {
+    --bg-color:     #0F172A;
+    --surface:      #1E293B;
+    --surface-alt:  #162032;
+    --border-color: #334155;
+    --text-main:    #F1F5F9;
+    --text-muted:   #94A3B8;
+    --text-faint:   #64748B;
+}
+
+/* Header */
+body.dark-mode .lc-header {
+    background: rgba(30,41,59,0.95);
+    border-color: #334155;
+}
+
+/* Overlay */
+body.dark-mode .lc-overlay {
+    background: rgba(30,41,59,0.93);
+}
+
+/* Incorrect char */
+body.dark-mode .char.incorrect { background: #7F1D1D; }
+
+/* Controls row */
+body.dark-mode .controls-row {
+    background: var(--surface);
+    border-color: var(--border-color);
+}
+
+/* Diff/timer buttons */
+body.dark-mode .diff-btn:hover,
+body.dark-mode .timer-btn:hover {
+    background: #334155;
+    color: var(--text-main);
+}
+body.dark-mode .diff-btn:not(.active),
+body.dark-mode .timer-btn:not(.active) {
+    color: var(--text-muted);
+}
+
+/* Difficulty active states */
+body.dark-mode #diff-easy.active   { background:#064E3B; border-color:#10B981; color:#6EE7B7; }
+body.dark-mode #diff-medium.active { background:var(--primary); border-color:var(--primary); color:#111; }
+body.dark-mode #diff-hard.active   { background:#7F1D1D; border-color:#EF4444; color:#FCA5A5; }
+
+/* Restart btn */
+body.dark-mode .lc-btn-icon {
+    background: #334155;
+    border-color: #475569;
+    color: var(--text-main);
+}
+
+/* Secondary button */
+body.dark-mode .lc-btn-secondary {
+    background: #334155;
+    border-color: #475569;
+    color: var(--text-main);
+}
+body.dark-mode .lc-btn-secondary:hover { background: #3E4F63; }
+
+/* Ghost button */
+body.dark-mode .lc-btn-ghost { border-color: #475569; color: var(--text-muted); }
+body.dark-mode .lc-btn-ghost:hover { background: rgba(239,68,68,0.1); }
+
+/* Timer ring bg */
+body.dark-mode .timer-ring-bg { stroke: #334155; }
+
+/* Stats bar */
+body.dark-mode .detailed-stats { background: var(--bg-color); }
+body.dark-mode .detail-item    { background: var(--surface-alt); }
+
+/* Score list */
+body.dark-mode .score-item:hover { background: #162032; }
+
+/* Difficulty badges */
+body.dark-mode .difficulty-badge.easy   { background:#064E3B; color:#6EE7B7; }
+body.dark-mode .difficulty-badge.medium { background:#78350F; color:#FDE68A; }
+body.dark-mode .difficulty-badge.hard   { background:#7F1D1D; color:#FCA5A5; }
+body.dark-mode .result-difficulty-tag.easy   { background:#064E3B; color:#6EE7B7; }
+body.dark-mode .result-difficulty-tag.medium { background:#78350F; color:#FDE68A; }
+body.dark-mode .result-difficulty-tag.hard   { background:#7F1D1D; color:#FCA5A5; }
+
+/* Speed ratings dark */
+body.dark-mode .speed-rating.beginner  { background:#2E1065; color:#C4B5FD; }
+body.dark-mode .speed-rating.average   { background:#1E3A5F; color:#93C5FD; }
+body.dark-mode .speed-rating.fast      { background:#064E3B; color:#6EE7B7; }
+body.dark-mode .speed-rating.pro       { background:#78350F; color:#FDE68A; }
+
+/* Toast */
+body.dark-mode .toast { background: #0F172A; border: 1px solid var(--border-color); }
+
+/* Modal close */
+body.dark-mode .close-btn:hover { background: #334155; }
+
+/* Kbd */
+body.dark-mode .kb-hint kbd { background:#334155; border-color:#475569; color:var(--text-main); }
